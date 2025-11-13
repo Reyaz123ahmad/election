@@ -32,6 +32,7 @@ app.use(
             'http://localhost:5177',
             'https://localhost:5173',
             'https://localhost:5177',
+            'https://election-psi-olive.vercel.app',
             'https://hospital-management-forntend.vercel.app'
         ],
         credentials: true
