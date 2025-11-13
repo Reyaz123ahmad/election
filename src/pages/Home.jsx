@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-const BACKEND_URL = 'http://localhost:3000/api/v1';
+const BACKEND_URL = 'https://election-5vgi.onrender.com/api/v1';
 
 // Reusable party card with custom background
 const PartyCard = ({ name, seats, bgColor }) => (

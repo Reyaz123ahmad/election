@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const BACKEND_URL = 'http://localhost:3000/api/v1';
+const BACKEND_URL = 'https://election-5vgi.onrender.com/api/v1';
 
 const AdminPanel = () => {
   const [formElection, setFormElection] = useState({
