@@ -22,26 +22,50 @@ database.connect();
 //middlewares
 app.use(express.json());
 //app.use(cookieParser());
-app.use(
-    cors({
-        origin: [
-            'http://localhost:3000', // Add this if keeping backend on 3000
-            'http://localhost:5173', 
-            'http://localhost:5174',
-            'http://localhost:5175',
-            'http://localhost:5177',
-            'https://localhost:5173',
-            'https://localhost:5177',
-            'https://election-psi-olive.vercel.app',
-            'https://hospital-management-forntend.vercel.app'
-        ],
-        credentials: true
+// app.use(
+//     cors({
+//         origin: [
+//             'http://localhost:3000', // Add this if keeping backend on 3000
+//             'http://localhost:5173', 
+//             'http://localhost:5174',
+//             'http://localhost:5175',
+//             'http://localhost:5177',
+//             'https://localhost:5173',
+//             'https://localhost:5177',
+//             'https://election-psi-olive.vercel.app',
+            
+//         ],
+//         credentials: true
         
             
-    })
+//     })
 
     
+// );
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      const allowedOrigins = [
+        'http://localhost:3000',
+        'http://localhost:5173',
+        'http://localhost:5174',
+        'http://localhost:5175',
+        'http://localhost:5177',
+        'https://localhost:5173',
+        'https://localhost:5177',
+        'https://election-psi-olive.vercel.app',
+      ];
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+  })
 );
+
 //app.options("*", cors());
 
 
